@@ -17,22 +17,22 @@ export function SectionCard({
   return (
     <section
       className={cn(
-        'flex flex-col rounded-2xl border border-border bg-card shadow-sm',
+        'flex flex-col rounded-xl border border-gray-200 bg-card',
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
-        <h2 className="flex items-center gap-2.5 text-base font-semibold text-foreground">
-          <Icon className="size-5 text-muted-foreground" />
+      <div className="flex items-center justify-between gap-4 border-b border-gray-200 px-5 py-4">
+        <h2 className="flex items-center gap-2.5 text-sm font-semibold text-gray-900">
+          <Icon className="size-4 text-gray-400" />
           {title}
         </h2>
         {action && (
           <a
             href="#"
-            className="flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+            className="flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors hover:text-gray-900"
           >
             {action}
-            <ArrowRight className="size-4" />
+            <ArrowRight className="size-3.5" />
           </a>
         )}
       </div>
@@ -41,28 +41,15 @@ export function SectionCard({
   )
 }
 
-const iconToneStyles: Record<string, string> = {
-  blue: 'bg-info-muted text-info',
-  slate: 'bg-secondary text-foreground',
-  sky: 'bg-sky-100 text-sky-600',
-  indigo: 'bg-indigo-100 text-indigo-600',
-}
-
 export function ServiceIcon({
   icon: Icon,
-  tone,
 }: {
   icon: LucideIcon
-  tone: string
+  tone?: string
 }) {
   return (
-    <span
-      className={cn(
-        'flex size-10 shrink-0 items-center justify-center rounded-xl',
-        iconToneStyles[tone] ?? iconToneStyles.slate,
-      )}
-    >
-      <Icon className="size-5" />
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-500">
+      <Icon className="size-[18px]" strokeWidth={1.75} />
     </span>
   )
 }

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 export function Sidebar() {
   return (
-    <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-sidebar lg:flex">
+    <aside className="hidden w-60 shrink-0 flex-col border-r border-gray-200 bg-sidebar lg:flex">
       <div className="flex h-16 items-center px-6">
         <Logo />
       </div>
@@ -18,10 +18,10 @@ export function Sidebar() {
                 href="#"
                 aria-current={item.active ? 'page' : undefined}
                 className={cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                   item.active
-                    ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                    ? 'bg-gray-100 text-gray-900'
+                    : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900',
                 )}
               >
                 <item.icon className="size-5 shrink-0" />
@@ -33,17 +33,17 @@ export function Sidebar() {
       </nav>
 
       <div className="p-3">
-        <div className="rounded-xl border border-border bg-accent/60 p-4">
-          <div className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Gift className="size-5" />
+        <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+          <div className="flex size-10 items-center justify-center rounded-lg border border-gray-200 bg-card text-gray-500">
+            <Gift className="size-5" strokeWidth={1.75} />
           </div>
-          <h3 className="mt-3 text-sm font-semibold text-foreground">Refer &amp; Earn</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          <h3 className="mt-3 text-sm font-semibold text-gray-900">Refer &amp; Earn</h3>
+          <p className="mt-1 text-xs leading-relaxed text-gray-500">
             Invite friends and earn account credit.
           </p>
           <button
             type="button"
-            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-primary/30 bg-card px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-accent"
+            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-card px-3 py-2 text-xs font-semibold text-gray-900 transition-colors hover:bg-gray-100"
           >
             Refer Now
             <ChevronRight className="size-3.5" />
@@ -51,7 +51,7 @@ export function Sidebar() {
         </div>
       </div>
 
-      <div className="px-6 py-4 text-xs leading-relaxed text-muted-foreground">
+      <div className="px-6 py-4 text-xs leading-relaxed text-gray-400">
         <p>&copy; 2025 HostPro, Inc.</p>
         <p>All rights reserved.</p>
       </div>

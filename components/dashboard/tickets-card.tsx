@@ -13,26 +13,26 @@ export function TicketsCard() {
   return (
     <SectionCard title="Recent Tickets" icon={MessagesSquare} action="View all">
       {/* Table header — desktop only */}
-      <div className="hidden grid-cols-[110px_1fr_170px_110px] gap-4 border-b border-border px-5 py-2.5 text-xs font-medium uppercase tracking-wide text-muted-foreground md:grid">
+      <div className="hidden grid-cols-[110px_1fr_170px_110px] gap-4 border-b border-gray-200 px-5 py-2.5 text-xs font-medium uppercase tracking-wide text-gray-400 md:grid">
         <span>Ticket ID</span>
         <span>Subject</span>
         <span>Updated</span>
         <span>Status</span>
       </div>
 
-      <ul className="divide-y divide-border">
+      <ul className="divide-y divide-gray-200">
         {tickets.map((ticket) => {
           const status = statusMap[ticket.status]
           return (
             <li
               key={ticket.id}
-              className="px-5 py-3.5 transition-colors hover:bg-secondary/50 md:grid md:grid-cols-[110px_1fr_170px_110px] md:items-center md:gap-4 md:py-3"
+              className="px-5 py-3.5 transition-colors hover:bg-gray-50 md:grid md:grid-cols-[110px_1fr_170px_110px] md:items-center md:gap-4 md:py-3"
             >
-              <a href="#" className="text-sm font-medium text-primary hover:underline">
+              <a href="#" className="text-sm font-medium text-gray-900 hover:text-primary">
                 {ticket.id}
               </a>
-              <p className="mt-1 text-sm text-foreground md:mt-0">{ticket.subject}</p>
-              <p className="mt-1 text-xs text-muted-foreground md:mt-0 md:text-sm">
+              <p className="mt-1 text-sm text-gray-700 md:mt-0">{ticket.subject}</p>
+              <p className="mt-1 text-xs text-gray-500 md:mt-0 md:text-sm">
                 {ticket.updated}
               </p>
               <div className="mt-2 md:mt-0">

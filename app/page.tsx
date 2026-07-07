@@ -20,10 +20,10 @@ export default function DashboardPage() {
         <main className="flex-1 pb-20 lg:pb-0">
           <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             <header className="mb-6">
-              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
                 Dashboard
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+              <p className="mt-1 text-sm text-gray-500">
                 Welcome back, John! Here&apos;s what&apos;s happening with your account.
               </p>
             </header>
@@ -40,7 +40,7 @@ export default function DashboardPage() {
               <AnnouncementsCard />
             </div>
 
-            <footer className="mt-8 flex flex-col items-center gap-1 border-t border-border pt-6 text-center text-xs text-muted-foreground">
+            <footer className="mt-8 flex flex-col items-center gap-1 border-t border-gray-200 pt-6 text-center text-xs text-gray-400">
               <p className="flex items-center gap-1.5">
                 <Clock className="size-3.5" />
                 Showing data in your local time zone (UTC +00:00)
