@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-type Tone = 'success' | 'info' | 'warning' | 'danger' | 'neutral'
+export type Tone = 'success' | 'info' | 'warning' | 'danger' | 'neutral'
 
 const dotStyles: Record<Tone, string> = {
   success: 'bg-emerald-500',

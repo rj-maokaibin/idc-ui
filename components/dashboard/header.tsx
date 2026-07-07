@@ -9,8 +9,11 @@ export function Header() {
           type="search"
           placeholder="Search services, invoices, tickets..."
           aria-label="Search"
-          className="h-10 w-full rounded-lg border border-gray-200 bg-gray-50 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-300 focus:bg-card focus:outline-none focus:ring-2 focus:ring-gray-900/5"
+          className="h-10 w-full rounded-lg border border-gray-200 bg-gray-50 pl-10 pr-14 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-300 focus:bg-card focus:outline-none focus:ring-2 focus:ring-gray-900/5"
         />
+        <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-gray-200 bg-card px-1.5 py-0.5 font-sans text-[11px] font-medium text-gray-400">
+          ⌘ K
+        </kbd>
       </div>
 
       <div className="ml-auto flex items-center gap-3">

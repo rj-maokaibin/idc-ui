@@ -1,13 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-import { Bell, ChevronRight, LogOut, Menu, X } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Bell, LogOut, Menu, X } from 'lucide-react'
 import { Logo } from './logo'
 import { primaryNav, secondaryNav, mobileTabs } from './nav-config'
 import { cn } from '@/lib/utils'
 
 export function MobileHeader() {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href)
 
   return (
     <>
@@ -85,25 +91,25 @@ export function MobileHeader() {
             <ul className="flex flex-col gap-1">
               {primaryNav.map((item) => (
                 <li key={item.label}>
-                  <a
-                    href="#"
-                    aria-current={item.active ? 'page' : undefined}
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
                     className={cn(
                       'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                      item.active
+                      isActive(item.href)
                         ? 'bg-gray-100 text-gray-900'
                         : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900',
                     )}
                   >
                     <item.icon className="size-5 shrink-0" />
                     {item.label}
-                    {item.label === 'Tickets' && (
-                      <span className="ml-auto flex items-center gap-1.5 text-xs font-medium text-gray-500">
-                        <span className="size-1.5 rounded-full bg-blue-500" aria-hidden="true" />
-                        3
+                    {item.badge && (
+                      <span className="ml-auto flex min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[11px] font-semibold leading-none text-white">
+                        {item.badge}
                       </span>
                     )}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -113,13 +119,14 @@ export function MobileHeader() {
             <ul className="flex flex-col gap-1">
               {secondaryNav.map((item) => (
                 <li key={item.label}>
-                  <a
-                    href="#"
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
                     className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-900"
                   >
                     <item.icon className="size-5 shrink-0" />
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -141,22 +148,28 @@ export function MobileHeader() {
 }
 
 export function MobileTabBar() {
+  const pathname = usePathname()
+
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 flex h-16 items-stretch border-t border-gray-200 bg-card lg:hidden">
-      {mobileTabs.map((item) => (
-        <a
-          key={item.label}
-          href="#"
-          aria-current={item.active ? 'page' : undefined}
-          className={cn(
-            'flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors',
-            item.active ? 'text-gray-900' : 'text-gray-400',
-          )}
-        >
-          <item.icon className="size-5" />
-          {item.label}
-        </a>
-      ))}
+      {mobileTabs.map((item) => {
+        const active =
+          item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+        return (
+          <Link
+            key={item.label}
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            className={cn(
+              'flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors',
+              active ? 'text-primary' : 'text-gray-400',
+            )}
+          >
+            <item.icon className="size-5" />
+            {item.label}
+          </Link>
+        )
+      })}
     </nav>
   )
 }
