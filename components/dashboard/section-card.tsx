@@ -23,7 +23,7 @@ export function SectionCard({
     >
       <div className="flex items-center justify-between gap-4 border-b border-gray-200 px-5 py-4">
         <h2 className="flex items-center gap-2.5 text-sm font-semibold text-gray-900">
-          <Icon className="size-4 text-gray-400" />
+          <Icon className="size-4 text-primary" />
           {title}
         </h2>
         {action && (
@@ -48,7 +48,7 @@ export function ServiceIcon({
   tone?: string
 }) {
   return (
-    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-500">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/10 text-primary">
       <Icon className="size-[18px]" strokeWidth={1.75} />
     </span>
   )

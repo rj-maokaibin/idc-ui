@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 
 function ServiceIcon({ row }: { row: ServerRow }) {
   return (
-    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-500">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/10 text-primary">
       <row.icon className="size-[18px]" strokeWidth={1.75} />
     </span>
   )

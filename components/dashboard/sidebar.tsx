@@ -31,7 +31,7 @@ export function Sidebar() {
                   className={cn(
                     'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                     active
-                      ? 'bg-gray-100 text-gray-900'
+                      ? 'bg-primary/10 text-primary'
                       : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900',
                   )}
                 >
@@ -51,7 +51,7 @@ export function Sidebar() {
 
       <div className="p-3">
         <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
-          <div className="flex size-10 items-center justify-center rounded-lg border border-gray-200 bg-card text-gray-500">
+          <div className="flex size-10 items-center justify-center rounded-lg border border-primary/15 bg-primary/10 text-primary">
             <Gift className="size-5" strokeWidth={1.75} />
           </div>
           <h3 className="mt-3 text-sm font-semibold text-gray-900">Refer &amp; Earn</h3>

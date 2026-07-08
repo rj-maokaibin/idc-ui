@@ -98,7 +98,7 @@ export function MobileHeader() {
                     className={cn(
                       'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                       isActive(item.href)
-                        ? 'bg-gray-100 text-gray-900'
+                        ? 'bg-primary/10 text-primary'
                         : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900',
                     )}
                   >
